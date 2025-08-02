@@ -4,7 +4,16 @@ import Form from "./Form.jsx"
 import TodoList from "./TodoList.jsx"
 
 function App() {
-  const [todos, setTodos] = useState([]);
+  const [todos, setTodos] = useState(()=> {
+    const localData = localStorage.getItem("ITEMS");
+    if (localData === null) return [];
+    return JSON.parse(localData);
+  });
+
+  //Set local storeage
+  useEffect(() => {
+    localStorage.setItem("ITEMS", JSON.stringify(todos))
+  }, [todos]);
 
   // Log todos
   useEffect(() => {
