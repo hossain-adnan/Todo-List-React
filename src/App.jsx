@@ -51,7 +51,7 @@ function App() {
   return (
     <>
       <Form addTodo={addTodo}/>
-      <h3>Todo List</h3>
+      <h1>Todo List</h1>
       <TodoList todos={todos} toggleTodo={toggleTodo} deleteTodo={deleteTodo}/>
     </>
   )

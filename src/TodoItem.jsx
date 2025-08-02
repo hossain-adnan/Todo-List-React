@@ -1,3 +1,5 @@
+import "./TodoItem.css"
+
 export default function TodoItem({todo, toggleTodo, deleteTodo}) {
     return(
         <li>
@@ -10,7 +12,7 @@ export default function TodoItem({todo, toggleTodo, deleteTodo}) {
                 {todo.title}
             </label>
             &nbsp;
-            <button onClick={() => deleteTodo(todo.id)}>Delete</button>
+            <button className="deleteBtn" onClick={() => deleteTodo(todo.id)}>Delete</button>
         </li>
     )
 }
